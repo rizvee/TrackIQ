@@ -10,6 +10,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Supabase project connected (`llfurkeyaoqnibqyafnb`)
+- Database schema: 11 tables with full RLS policies (`users`, `workspaces`, `workspace_members`, `integrations`, `meta_accounts`, `ga4_properties`, `capi_configs`, `reports`, `recommendations`, `subscriptions`, `audit_logs`)
+- Auto user creation trigger `on_auth_user_created` on authentication signup
+- Auth configuration (email/password enabled, email confirmations disabled for dev)
+- Environment variables configured locally in `.env.local`
 - Next.js 16 App Router project scaffold with TypeScript strict mode
 - TailwindCSS v4 configuration
 - shadcn/ui initialization with default theme
@@ -21,3 +26,4 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Directory structure for `lib/meta`, `lib/ga4`, `lib/capi`, `lib/payments`, `components/dashboard`, `components/auth`, `hooks`
 - Public documentation: `README.md`, `docs/CHANGELOG.md`, `docs/index.md`
 - `.gitignore` covering AI workflow files, environment secrets, build outputs
+
