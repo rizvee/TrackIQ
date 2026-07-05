@@ -1,0 +1,73 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment — never commit real env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# AI Workflow — Local Only, Never Commit
+.ai/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.claude/
+.codex/
+.multimodel/
+.multimodel-dev-os/
+.caveman/
+.superpowers/
+.deerflow/
+.gstack/
+context-engineering-kit/
+task.md
+tasks.md
+MEMORY.md
+TASKS.md
+RUNBOOK.md
+walkthrough.md
+implementation-plan.md
+*.antigravity
+.antigravity/
+ai-workflow/
+.ai-context/

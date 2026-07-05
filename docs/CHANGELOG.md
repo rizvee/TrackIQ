@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to TrackIQ are documented here.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Added
+- Next.js 16 App Router project scaffold with TypeScript strict mode
+- TailwindCSS v4 configuration
+- shadcn/ui initialization with default theme
+- Route groups: `(auth)`, `(dashboard)`, `(marketing)`
+- Supabase browser client (`lib/supabase/client.ts`) — singleton pattern
+- Supabase server client (`lib/supabase/server.ts`) — per-request with cookies() integration
+- Full domain type definitions (`types/index.ts`): User, Workspace, Integration, MetaAccount, GA4Property, CAPIStatus, Report, Recommendation, Subscription and all related enums
+- `.env.local.example` documenting all required environment variables
+- Directory structure for `lib/meta`, `lib/ga4`, `lib/capi`, `lib/payments`, `components/dashboard`, `components/auth`, `hooks`
+- Public documentation: `README.md`, `docs/CHANGELOG.md`, `docs/index.md`
+- `.gitignore` covering AI workflow files, environment secrets, build outputs
