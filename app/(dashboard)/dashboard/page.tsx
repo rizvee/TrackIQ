@@ -1,33 +1,22 @@
 import { redirect } from 'next/navigation';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { getUserWorkspace } from '@/lib/actions/workspace';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { BarChart3, Activity } from 'lucide-react';
+import { BarChart3, Activity, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import MetaMetricsCard from '@/components/dashboard/MetaMetricsCard';
 
-interface FacebookIconProps extends React.SVGProps<SVGSVGElement> {
-  size?: number;
+interface DashboardPageProps {
+  searchParams: Promise<{
+    connected?: string;
+    error?: string;
+  }>;
 }
 
-const FacebookIcon = ({ size = 24, className, ...props }: FacebookIconProps) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-    width={size}
-    height={size}
-    {...props}
-  >
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: DashboardPageProps) {
+  const params = await searchParams;
   const supabase = await getSupabaseServerClient();
   const { data: { user }, error: userError } = await supabase.auth.getUser();
 
@@ -42,6 +31,27 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
+      {/* Conditional Connection Alerts */}
+      {params.connected === 'meta' && (
+        <Alert className="border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400">
+          <CheckCircle2 className="size-4 text-emerald-500" />
+          <AlertTitle className="font-semibold">Success</AlertTitle>
+          <AlertDescription className="text-sm">
+            Meta Ads connected successfully!
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {params.error === 'meta_auth_failed' && (
+        <Alert variant="destructive">
+          <AlertCircle className="size-4" />
+          <AlertTitle className="font-semibold">Connection Failed</AlertTitle>
+          <AlertDescription className="text-sm">
+            Meta connection failed. Please try again.
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Welcome Header */}
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Welcome, {workspace.name}</h1>
@@ -52,43 +62,23 @@ export default async function DashboardPage() {
 
       {/* Grid of integration cards */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {/* Card 1: Meta Ads */}
-        <Card className="flex flex-col border border-slate-200/50 dark:border-slate-800/50 shadow-md bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
-          <CardHeader className="flex-1">
-            <div className="flex items-center justify-between gap-4">
-              <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
-                <FacebookIcon size={24} />
-              </div>
-              <Badge variant="destructive">Not connected</Badge>
-            </div>
-            <CardTitle className="mt-4 text-xl">Meta Ads</CardTitle>
-            <CardDescription className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              See your campaigns, spend, and conversion performance inside a unified interface.
-            </CardDescription>
-          </CardHeader>
-          <CardContent />
-          <CardFooter className="pt-0">
-            <Button disabled className="w-full cursor-not-allowed">
-              Connect Account
-            </Button>
-          </CardFooter>
-        </Card>
+        {/* Card 1: Meta Ads Dashboard / Connect Card */}
+        <MetaMetricsCard workspaceId={workspace.id} />
 
         {/* Card 2: Google Analytics 4 */}
-        <Card className="flex flex-col border border-slate-200/50 dark:border-slate-800/50 shadow-md bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
-          <CardHeader className="flex-1">
+        <Card className="flex flex-col border border-slate-200/50 dark:border-slate-800/50 shadow-sm bg-white/70 dark:bg-slate-900/70 backdrop-blur-md h-full justify-between">
+          <CardHeader className="pb-4">
             <div className="flex items-center justify-between gap-4">
               <div className="p-2.5 rounded-lg bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400">
                 <BarChart3 size={24} />
               </div>
-              <Badge variant="destructive">Not connected</Badge>
+              <Badge variant="destructive" className="bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/10">Not connected</Badge>
             </div>
             <CardTitle className="mt-4 text-xl">Google Analytics 4</CardTitle>
             <CardDescription className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
               Track website sessions, traffic channels, and custom conversion events.
             </CardDescription>
           </CardHeader>
-          <CardContent />
           <CardFooter className="pt-0">
             <Button disabled className="w-full cursor-not-allowed">
               Connect Property
@@ -97,8 +87,8 @@ export default async function DashboardPage() {
         </Card>
 
         {/* Card 3: Conversions API */}
-        <Card className="flex flex-col border border-slate-200/50 dark:border-slate-800/50 shadow-md bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
-          <CardHeader className="flex-1">
+        <Card className="flex flex-col border border-slate-200/50 dark:border-slate-800/50 shadow-sm bg-white/70 dark:bg-slate-900/70 backdrop-blur-md h-full justify-between">
+          <CardHeader className="pb-4">
             <div className="flex items-center justify-between gap-4">
               <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
                 <Activity size={24} />
@@ -112,7 +102,6 @@ export default async function DashboardPage() {
               Server-side event tracking to bypass ad-blockers and improve attribution quality.
             </CardDescription>
           </CardHeader>
-          <CardContent />
           <CardFooter className="pt-0">
             <Button disabled className="w-full cursor-not-allowed">
               Set Up Bridge

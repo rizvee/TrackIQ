@@ -7,7 +7,17 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [0.2.0] - 2026-07-05
+
+### Added
+- Meta Ads OAuth connection flow: Connect / Callback handlers (`app/api/integrations/meta/connect/route.ts` and `app/api/integrations/meta/callback/route.ts`)
+- Token encryption and decryption utility (`lib/utils/encryption.ts`) using `aes-256-gcm` derived from `NEXTAUTH_SECRET`
+- Meta Marketing API Client helper class (`lib/meta/client.ts`) and TypeScript types (`lib/meta/types.ts`)
+- Meta summary metrics endpoint (`app/api/dashboard/meta/summary/route.ts`) retrieving last 30 days spend, impressions, clicks, CTR, and campaigns list
+- Stateful `MetaConnectButton` and `MetaMetricsCard` dashboard components showing KPIs and campaign lists
+- Added unique constraints on `public.integrations (workspace_id, type)` and `public.meta_accounts (account_id)`
+
+## [0.1.0] - 2026-07-05
 
 ### Added
 - Protected routes using Next.js middleware with Supabase session refresh

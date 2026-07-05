@@ -45,7 +45,8 @@ CREATE TABLE public.integrations (
   status TEXT DEFAULT 'PENDING' NOT NULL,
   connected_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  UNIQUE (workspace_id, type)
 );
 
 -- META ACCOUNTS
@@ -53,7 +54,7 @@ CREATE TABLE public.meta_accounts (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   integration_id UUID REFERENCES public.integrations(id)
     ON DELETE CASCADE NOT NULL,
-  account_id TEXT NOT NULL,
+  account_id TEXT NOT NULL UNIQUE,
   account_name TEXT NOT NULL,
   currency TEXT,
   timezone TEXT,
