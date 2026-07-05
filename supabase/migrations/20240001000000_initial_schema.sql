@@ -177,14 +177,23 @@ CREATE POLICY "Users can update own profile"
   USING (auth.uid() = id);
 
 -- WORKSPACES policies
+-- Helper function to check membership without triggering RLS recursion
+CREATE OR REPLACE FUNCTION public.check_workspace_membership(workspace_id uuid, user_id uuid)
+RETURNS boolean SECURITY DEFINER AS $$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.workspace_members
+    WHERE workspace_id = $1 AND user_id = $2
+  );
+END;
+$$ LANGUAGE plpgsql;
+
+-- WORKSPACES policies
 CREATE POLICY "Members can view workspace"
   ON public.workspaces FOR SELECT
   USING (
-    EXISTS (
-      SELECT 1 FROM public.workspace_members
-      WHERE workspace_id = workspaces.id
-      AND user_id = auth.uid()
-    )
+    owner_id = auth.uid() OR
+    public.check_workspace_membership(id, auth.uid())
   );
 
 CREATE POLICY "Owner can update workspace"
@@ -199,11 +208,29 @@ CREATE POLICY "Authenticated users can create workspace"
 CREATE POLICY "Members can view workspace members"
   ON public.workspace_members FOR SELECT
   USING (
-    EXISTS (
-      SELECT 1 FROM public.workspace_members wm
-      WHERE wm.workspace_id = workspace_members.workspace_id
-      AND wm.user_id = auth.uid()
-    )
+    auth.uid() = user_id OR
+    public.check_workspace_membership(workspace_id, auth.uid())
+  );
+
+CREATE POLICY "Users can insert workspace members"
+  ON public.workspace_members FOR INSERT
+  WITH CHECK (
+    auth.uid() = user_id OR
+    public.check_workspace_membership(workspace_id, auth.uid())
+  );
+
+CREATE POLICY "Users can update workspace members"
+  ON public.workspace_members FOR UPDATE
+  USING (
+    auth.uid() = user_id OR
+    public.check_workspace_membership(workspace_id, auth.uid())
+  );
+
+CREATE POLICY "Users can delete workspace members"
+  ON public.workspace_members FOR DELETE
+  USING (
+    auth.uid() = user_id OR
+    public.check_workspace_membership(workspace_id, auth.uid())
   );
 
 -- INTEGRATIONS policies

@@ -10,6 +10,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Protected routes using Next.js middleware with Supabase session refresh
+- Sign-in and sign-up with email and password via Server Actions
+- Auth callback handler with workspace checks and redirects
+- Workspace creation onboarding form with automatic URL slug generation
+- Dashboard layout shell with collapsible sidebar navigation, profile info, and Sign Out action
+- Dashboard overview page with placeholder integration cards for Meta Ads, GA4, and Conversions API
+- Custom `useAuth` hook for client-side state monitoring
 - Supabase project connected (`llfurkeyaoqnibqyafnb`)
 - Database schema: 11 tables with full RLS policies (`users`, `workspaces`, `workspace_members`, `integrations`, `meta_accounts`, `ga4_properties`, `capi_configs`, `reports`, `recommendations`, `subscriptions`, `audit_logs`)
 - Auto user creation trigger `on_auth_user_created` on authentication signup
